@@ -1,0 +1,16 @@
+name: core_example
+description: A Flutter example for the core package.
+publish_to: none
+
+environment:
+  sdk: '>=3.9.2 <4.0.0'
+  flutter: '>=3.35.0'
+
+dependencies:
+  core:
+    path: ..
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

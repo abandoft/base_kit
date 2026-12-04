@@ -16,6 +16,8 @@ Find application directories, save settings, and open links in Flutter.
 | Linux | App directories, XDG user directories | ✓ | Associated apps |
 | Web | — | ✓ | Browser windows or tabs |
 
+Run `flutter run -d chrome` from `example/` to try the [example app](example/lib/main.dart). Each reload increments the saved launch count.
+
 ## Application directories
 
 ```dart

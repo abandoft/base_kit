@@ -16,6 +16,8 @@
 | Linux | 应用目录、XDG 用户目录 | ✓ | 系统关联应用 |
 | Web | — | ✓ | 浏览器窗口或标签页 |
 
+在 `example/` 目录运行 `flutter run -d chrome` 即可打开[示例应用](example/lib/main.dart)。每刷新一次页面，保存的启动次数就会加一。
+
 ## 应用目录
 
 ```dart
