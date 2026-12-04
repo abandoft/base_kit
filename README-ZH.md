@@ -1,6 +1,6 @@
-# Core
+# Base Kit
 
-[English](https://github.com/abandoft/core) · 中文文档
+[English](https://github.com/abandoft/base_kit) · 中文文档
 
 在 Flutter 中获取应用目录、保存设置和打开链接。
 
@@ -22,7 +22,7 @@
 
 ```dart
 import 'dart:io';
-import 'package:core/core.dart';
+import 'package:base_kit/base_kit.dart';
 
 Future<File> draftFile() async {
   final documents = await getApplicationDocumentsDirectory();
@@ -135,11 +135,11 @@ await ui.clear(allowList: {'theme'});
 | Android | Jetpack DataStore，默认文件为 `FlutterSharedPreferences.preferences_pb` | `androidBackend` 可切换为原生 SharedPreferences，默认使用 `<应用包名>_preferences`。`androidFileName` 可指定库名 |
 | iOS | 应用的 UserDefaults，可用 `storeName` 另建私有库 | 与扩展共享时，给两个 target 配置同一 App Group，并将其 `group.…` 标识传给 `appleSuiteName` |
 | macOS | 应用的 UserDefaults | `appleSuiteName` 或 `storeName` 指定 suite，前者优先 |
-| HarmonyOS | ArkData Preferences，默认库名为 `com.abandoft.core` | `storeName` 指定库名。ArkTS 可直接读取普通字符串、布尔值和字符串列表，Dart 整数对应 `bigint` |
+| HarmonyOS | ArkData Preferences，默认库名为 `com.abandoft.base_kit` | `storeName` 指定库名。ArkTS 可直接读取普通字符串、布尔值和字符串列表，Dart 整数对应 `bigint` |
 | Windows、Linux | 应用支持目录中的 `shared_preferences.json` | `desktopFileName` 或 `storeName` 指定文件名，例如 `settings` 对应 `settings.json` |
-| Web | 当前源的 localStorage，默认键前缀为 `com.abandoft.core.` | `storeName` 区分同一站点的多个库 |
+| Web | 当前源的 localStorage，默认键前缀为 `com.abandoft.base_kit.` | `storeName` 区分同一站点的多个库 |
 
-使用 Android 的 SharedPreferences 后端时，core 按顺序处理同一进程内对同一文件的读写。无参数的 `getAll()`、`getKeys()` 和 `clear()` 会跳过原生代码写入的 `Int`、`Float` 和 `Set<String>`。要读取或清除这些键，可在 `allowList` 中指定键名。
+使用 Android 的 SharedPreferences 后端时，Base Kit 按顺序处理同一进程内对同一文件的读写。无参数的 `getAll()`、`getKeys()` 和 `clear()` 会跳过原生代码写入的 `Int`、`Float` 和 `Set<String>`。要读取或清除这些键，可在 `allowList` 中指定键名。
 
 鸿蒙上，普通浮点数保存为 `number`。XML 会舍入的小数、负零等特殊浮点值，以及含有 XML 禁用字符的文本，使用 `Uint8Array` 保存，Dart 读取时会还原原值。
 
@@ -159,7 +159,7 @@ await PreferencesAsync().copyFrom(previous, completionKey: '_settings_copied_v1'
 
 ### 在 DevTools 中编辑
 
-在 Flutter DevTools 的 **Extensions** 中启用 **core**。应用打开存储库后，面板会按 isolate 列出可选的库。可以查看值的类型、新增或修改键值、删除键。已有缓存通过 `reloadCache()` 读取改动。
+在 Flutter DevTools 的 **Extensions** 中启用 **base_kit**。应用打开存储库后，面板会按 isolate 列出可选的库。可以查看值的类型、新增或修改键值、删除键。已有缓存通过 `reloadCache()` 读取改动。
 
 ## 打开链接
 

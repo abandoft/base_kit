@@ -1,4 +1,4 @@
-package com.abandoft.core
+package com.abandoft.base_kit
 
 import android.app.Activity
 import android.app.Dialog
@@ -25,7 +25,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.*
 
-class CorePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
+class BaseKitPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
     private lateinit var context: Context
     private lateinit var channel: MethodChannel
     private lateinit var scope: CoroutineScope
@@ -35,7 +35,7 @@ class CorePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
         scope = MainScope()
-        channel = MethodChannel(binding.binaryMessenger, "com.abandoft.core")
+        channel = MethodChannel(binding.binaryMessenger, "com.abandoft.base_kit")
         channel.setMethodCallHandler(this)
     }
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
@@ -79,7 +79,7 @@ class CorePlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler
             } catch (e: UnsupportedOperationException) {
                 result.error("unsupported", e.message, null)
             } catch (e: Exception) {
-                result.error("core", e.message, null)
+                result.error("base_kit", e.message, null)
             }
         }
     }

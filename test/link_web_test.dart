@@ -6,8 +6,8 @@ import 'dart:js_interop_unsafe';
 import 'dart:ui' show SemanticsAction;
 import 'dart:ui_web' as ui_web;
 
-import 'package:core/core.dart';
-import 'package:core/src/web.dart' show browserTarget;
+import 'package:base_kit/base_kit.dart';
+import 'package:base_kit/src/web.dart' show browserTarget;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,12 +124,12 @@ void main() {
       final first = store('tests', 'a.');
       final sibling = store('tests', 'b.');
       final separate = store('tests.二', 'a.');
-      web.window.localStorage.setItem('core-isolation-test', 'page');
+      web.window.localStorage.setItem('base_kit-isolation-test', 'page');
       addTearDown(() async {
         for (final s in [first, sibling, separate]) {
           await s.clear();
         }
-        web.window.localStorage.removeItem('core-isolation-test');
+        web.window.localStorage.removeItem('base_kit-isolation-test');
       });
       for (final s in [first, sibling, separate]) {
         await s.setString('name', '值');
@@ -142,7 +142,10 @@ void main() {
       expect(await first.getKeys(), isEmpty);
       expect(await sibling.getString('name'), '值');
       expect(await separate.getString('name'), '值');
-      expect(web.window.localStorage.getItem('core-isolation-test'), 'page');
+      expect(
+        web.window.localStorage.getItem('base_kit-isolation-test'),
+        'page',
+      );
     },
   );
 

@@ -5,7 +5,7 @@ class _PreferencesInspector {
 
   static void track(PreferencesAsync store) {
     if (_stores.isEmpty) {
-      developer.registerExtension('ext.core.preferences', _handle);
+      developer.registerExtension('ext.base_kit.preferences', _handle);
     }
     _stores[jsonEncode(store.options._arguments)] = store;
   }

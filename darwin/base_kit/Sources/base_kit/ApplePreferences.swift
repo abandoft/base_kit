@@ -24,7 +24,7 @@ enum ApplePreferences {
         guard let name = args["storeName"] as? String else { return nil }
         #if os(iOS)
         guard let bundle = Bundle.main.bundleIdentifier else { throw Invalid.store }
-        return "com.abandoft.core.\(bundle).\(name)"
+        return "com.abandoft.base_kit.\(bundle).\(name)"
         #else
         return name
         #endif

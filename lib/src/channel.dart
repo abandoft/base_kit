@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'desktop_preferences.dart';
 
-const _channel = MethodChannel('com.abandoft.core');
+const _channel = MethodChannel('com.abandoft.base_kit');
 
 Future<Object?> platformCall(
   String method, [

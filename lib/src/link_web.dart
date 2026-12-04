@@ -57,7 +57,7 @@ class _BrowserLink extends StatefulWidget {
 class _BrowserLinkState extends State<_BrowserLink> {
   static int _nextId = 0;
   static final _links = <String, _BrowserLinkState>{};
-  final _id = 'com.abandoft.core.link.${_nextId++}';
+  final _id = 'com.abandoft.base_kit.link.${_nextId++}';
   bool _pointerActive = false;
   bool _followedPointer = false;
   web.MouseEvent? _pendingClick;

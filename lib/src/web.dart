@@ -6,8 +6,10 @@ import 'preference_value.dart';
 
 String _storagePrefix(Map<String, Object?> args) {
   final name = args['storeName'] as String?;
-  if (name != null) return 'com.abandoft.core[${Uri.encodeComponent(name)}].';
-  return args['keyPrefix'] == null ? 'com.abandoft.core.' : '';
+  if (name != null) {
+    return 'com.abandoft.base_kit[${Uri.encodeComponent(name)}].';
+  }
+  return args['keyPrefix'] == null ? 'com.abandoft.base_kit.' : '';
 }
 
 String _storageValue(String wire) {

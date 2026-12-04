@@ -8,7 +8,7 @@ import FlutterMacOS
 import AppKit
 #endif
 
-public final class CorePlugin: NSObject, FlutterPlugin {
+public final class BaseKitPlugin: NSObject, FlutterPlugin {
     #if os(iOS)
     private weak var flutterHost: UIViewController?
     private weak var browser: UIViewController?
@@ -16,14 +16,14 @@ public final class CorePlugin: NSObject, FlutterPlugin {
     #endif
 
     public static func register(with registrar: FlutterPluginRegistrar) {
-        let plugin = CorePlugin()
+        let plugin = BaseKitPlugin()
         #if os(iOS)
         plugin.flutterHost = registrar.viewController
         let messenger = registrar.messenger()
         #else
         let messenger = registrar.messenger
         #endif
-        registrar.addMethodCallDelegate(plugin, channel: FlutterMethodChannel(name: "com.abandoft.core", binaryMessenger: messenger))
+        registrar.addMethodCallDelegate(plugin, channel: FlutterMethodChannel(name: "com.abandoft.base_kit", binaryMessenger: messenger))
     }
 
     public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -96,7 +96,7 @@ public final class CorePlugin: NSObject, FlutterPlugin {
                 let useWebView = mode == "inAppWebView" && customSettings
                 let view: UIViewController
                 if useWebView {
-                    let page = CoreWebView(url: url, options: args)
+                    let page = BaseKitWebView(url: url, options: args)
                     let navigation = UINavigationController(rootViewController: page)
                     page.onInitialLoad = { [weak self, weak navigation] outcome in
                         if let navigation = navigation { self?.finishLoad(navigation, outcome) }
@@ -148,7 +148,7 @@ public final class CorePlugin: NSObject, FlutterPlugin {
 }
 
 #if os(iOS)
-extension CorePlugin: SFSafariViewControllerDelegate, UIAdaptivePresentationControllerDelegate {
+extension BaseKitPlugin: SFSafariViewControllerDelegate, UIAdaptivePresentationControllerDelegate {
     private func finishLoad(_ view: UIViewController, _ outcome: PageLoad) {
         guard let request = initialLoads.removeValue(forKey: ObjectIdentifier(view)) else { return }
         switch outcome {

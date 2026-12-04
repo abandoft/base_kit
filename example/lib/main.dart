@@ -1,4 +1,4 @@
-import 'package:core/core.dart';
+import 'package:base_kit/base_kit.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 

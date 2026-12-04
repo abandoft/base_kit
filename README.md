@@ -1,6 +1,6 @@
-# Core
+# Base Kit
 
-English · [中文文档](https://github.com/abandoft/core/blob/main/README-ZH.md)
+English · [中文文档](https://github.com/abandoft/base_kit/blob/main/README-ZH.md)
 
 Find application directories, save settings, and open links in Flutter.
 
@@ -22,7 +22,7 @@ Run `flutter run -d chrome` from `example/` to try the [example app](example/lib
 
 ```dart
 import 'dart:io';
-import 'package:core/core.dart';
+import 'package:base_kit/base_kit.dart';
 
 Future<File> draftFile() async {
   final documents = await getApplicationDocumentsDirectory();
@@ -135,11 +135,11 @@ await ui.clear(allowList: {'theme'});
 | Android | Jetpack DataStore in `FlutterSharedPreferences.preferences_pb` | Set `androidBackend` to use native SharedPreferences, which defaults to `<package name>_preferences`. Use `androidFileName` to name either store. |
 | iOS | The app’s UserDefaults. Set `storeName` for a separate private store. | To share with an extension, enable the same App Group on both targets and pass its `group.…` identifier as `appleSuiteName`. |
 | macOS | The app’s UserDefaults | `appleSuiteName` or `storeName` selects a suite. `appleSuiteName` takes precedence. |
-| HarmonyOS | ArkData Preferences in `com.abandoft.core` by default | `storeName` selects a named store. ArkTS can read ordinary strings, booleans and string lists directly. Dart integers use `bigint`. |
+| HarmonyOS | ArkData Preferences in `com.abandoft.base_kit` by default | `storeName` selects a named store. ArkTS can read ordinary strings, booleans and string lists directly. Dart integers use `bigint`. |
 | Windows, Linux | `shared_preferences.json` in the application support directory | Set `desktopFileName` or `storeName` to choose the file. For example, `settings` selects `settings.json`. |
-| Web | The origin’s localStorage, under `com.abandoft.core.` by default | `storeName` separates stores on the same site. |
+| Web | The origin’s localStorage, under `com.abandoft.base_kit.` by default | `storeName` separates stores on the same site. |
 
-Within an Android process, core processes reads and writes to the same SharedPreferences file in order. Unfiltered calls to `getAll()`, `getKeys()` and `clear()` skip native `Int`, `Float` and `Set<String>` entries. Include their keys in an `allowList` to read or clear them.
+Within each Android process, Base Kit handles reads and writes to the same SharedPreferences file in order. Unfiltered calls to `getAll()`, `getKeys()` and `clear()` skip native `Int`, `Float` and `Set<String>` entries. Include their keys in an `allowList` to read or clear them.
 
 On HarmonyOS, ordinary doubles use ArkData `number` values. Decimals that XML would round, negative zero and other special doubles use `Uint8Array`, as does text containing characters XML cannot store. Dart restores the original value on read.
 
@@ -159,7 +159,7 @@ await PreferencesAsync().copyFrom(previous, completionKey: '_settings_copied_v1'
 
 ### Edit settings in DevTools
 
-Enable **core** under **Extensions** in Flutter DevTools. Once the app opens a store, the panel lists it under its isolate. You can inspect types, add or edit values, and delete keys. Use `reloadCache()` to see edits in an existing cache.
+Enable **base_kit** under **Extensions** in Flutter DevTools. Once the app opens a store, the panel lists it under its isolate. You can inspect types, add or edit values, and delete keys. Use `reloadCache()` to see edits in an existing cache.
 
 ## Open links
 

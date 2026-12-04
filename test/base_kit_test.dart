@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Directory;
 
-import 'package:core/core.dart';
+import 'package:base_kit/base_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.abandoft.core');
+  const channel = MethodChannel('com.abandoft.base_kit');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -582,17 +582,19 @@ void main() {
     'browser preferences persist across instances and preserve unrelated keys',
     () async {
       final store = PreferencesAsync();
-      await store.setStringList('core-test/list', ['一', 'two']);
-      await store.setInt('core-test/count', 3);
+      await store.setStringList('base_kit-test/list', ['一', 'two']);
+      await store.setInt('base_kit-test/count', 3);
       addTearDown(
-        () => store.clear(allowList: {'core-test/list', 'core-test/count'}),
+        () => store.clear(
+          allowList: {'base_kit-test/list', 'base_kit-test/count'},
+        ),
       );
-      expect(await PreferencesAsync().getStringList('core-test/list'), [
+      expect(await PreferencesAsync().getStringList('base_kit-test/list'), [
         '一',
         'two',
       ]);
-      await store.clear(allowList: {'core-test/list'});
-      expect(await store.getInt('core-test/count'), 3);
+      await store.clear(allowList: {'base_kit-test/list'});
+      expect(await store.getInt('base_kit-test/count'), 3);
       await expectLater(
         getApplicationDocumentsDirectory(),
         throwsUnsupportedError,

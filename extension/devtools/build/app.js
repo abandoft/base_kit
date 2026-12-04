@@ -7,7 +7,7 @@ const keys = byId('keys');
 const key = byId('key');
 const type = byId('type');
 const value = byId('value');
-const service = 'ext.core.preferences';
+const service = 'ext.base_kit.preferences';
 let connection;
 let values = {};
 let revision = 0;

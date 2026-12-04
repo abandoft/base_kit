@@ -1,7 +1,7 @@
 import { preferences } from '@kit.ArkData';
 import { util } from '@kit.ArkTS';
 
-const binaryPrefix = 'com.abandoft.core:';
+const binaryPrefix = 'com.abandoft.base_kit:';
 const minDartInt = BigInt('-9223372036854775808');
 const maxDartInt = BigInt('9223372036854775807');
 const invalidXmlText = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/;

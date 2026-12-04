@@ -10,7 +10,7 @@ import MethodChannel, { MethodCallHandler, MethodResult } from '@ohos/flutter_oh
 import { Browser, BrowserOptions } from './Browser';
 import { fromArkValue, toArkValue } from './PreferenceValue';
 
-const namespace = 'com.abandoft.core';
+const namespace = 'com.abandoft.base_kit';
 const storageTypes = ['music', 'podcasts', 'ringtones', 'alarms', 'notifications', 'pictures', 'movies', 'downloads', 'dcim', 'documents'];
 
 function directory(context: common.Context, kind: string, type: string | null): string | null {
@@ -71,7 +71,7 @@ async function external(context: common.UIAbilityContext, url: string, nonBrowse
   } catch (_) { return false; }
 }
 
-export default class CorePlugin implements FlutterPlugin, AbilityAware, MethodCallHandler {
+export default class BaseKitPlugin implements FlutterPlugin, AbilityAware, MethodCallHandler {
   private channel?: MethodChannel;
   private context?: common.Context;
   private ability?: common.UIAbilityContext;
@@ -92,7 +92,7 @@ export default class CorePlugin implements FlutterPlugin, AbilityAware, MethodCa
   onDetachedFromAbility(): void { this.ability = undefined; this.browser.close().catch(() => {}); }
 
   onMethodCall(call: MethodCall, result: MethodResult): void {
-    this.handle(call, result).catch((error: Error) => result.error('core', error.message, null));
+    this.handle(call, result).catch((error: Error) => result.error('base_kit', error.message, null));
   }
 
   private async handle(call: MethodCall, result: MethodResult): Promise<void> {

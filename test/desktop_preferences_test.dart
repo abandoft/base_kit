@@ -4,19 +4,19 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:core/core.dart';
+import 'package:base_kit/base_kit.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.abandoft.core');
+  const channel = MethodChannel('com.abandoft.base_kit');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late Directory support;
 
   setUp(() async {
-    support = await Directory.systemTemp.createTemp('core-prefs-');
+    support = await Directory.systemTemp.createTemp('base_kit-prefs-');
     messenger.setMockMethodCallHandler(channel, (call) async {
       expect(call.method, startsWith('preferences.'));
       return [support.path];

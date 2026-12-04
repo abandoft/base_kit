@@ -4,7 +4,7 @@ import WebKit
 
 enum PageLoad { case loaded, failed, dismissed }
 
-final class CoreWebView: UIViewController, WKUIDelegate, WKNavigationDelegate {
+final class BaseKitWebView: UIViewController, WKUIDelegate, WKNavigationDelegate {
     private let url: URL
     private let options: [String: Any]
     var onInitialLoad: ((PageLoad) -> Void)?

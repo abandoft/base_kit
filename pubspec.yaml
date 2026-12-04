@@ -1,4 +1,4 @@
-name: core
+name: base_kit
 description: Filesystem locations, persistent preferences and URL launching for Flutter on mobile, desktop, web and HarmonyOS.
 version: 1.0.0
 homepage: https://abandoft.com
@@ -30,18 +30,18 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.abandoft.core
-        pluginClass: CorePlugin
+        package: com.abandoft.base_kit
+        pluginClass: BaseKitPlugin
       ios:
         sharedDarwinSource: true
-        pluginClass: CorePlugin
+        pluginClass: BaseKitPlugin
       macos:
         sharedDarwinSource: true
-        pluginClass: CorePlugin
+        pluginClass: BaseKitPlugin
       linux:
-        pluginClass: CorePlugin
+        pluginClass: BaseKitPlugin
       windows:
-        pluginClass: CorePluginCApi
+        pluginClass: BaseKitPluginCApi
       ohos:
-        package: com.abandoft.core
-        pluginClass: CorePlugin
+        package: com.abandoft.base_kit
+        pluginClass: BaseKitPlugin

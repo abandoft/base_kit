@@ -1,4 +1,4 @@
-#include "include/core/core_plugin.h"
+#include "include/base_kit/base_kit_plugin.h"
 
 #include <gio/gio.h>
 #include <glib/gstdio.h>
@@ -17,7 +17,7 @@ string argument(FlValue* args, const char* name) {
 FlMethodResponse* success(FlValue* value = nullptr) {
   return FL_METHOD_RESPONSE(fl_method_success_response_new(value));
 }
-FlMethodResponse* error(const char* message, const char* code = "core") {
+FlMethodResponse* error(const char* message, const char* code = "base_kit") {
   return FL_METHOD_RESPONSE(fl_method_error_response_new(code, message, nullptr));
 }
 
@@ -105,10 +105,10 @@ FlMethodResponse* handle(FlMethodCall* call, FlPluginRegistrar* registrar) {
 }
 }  // namespace
 
-void core_plugin_register_with_registrar(FlPluginRegistrar* registrar) {
+void base_kit_plugin_register_with_registrar(FlPluginRegistrar* registrar) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   g_autoptr(FlMethodChannel) channel = fl_method_channel_new(fl_plugin_registrar_get_messenger(registrar),
-      "com.abandoft.core", FL_METHOD_CODEC(codec));
+      "com.abandoft.base_kit", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(channel, [](FlMethodChannel*, FlMethodCall* call, gpointer data) {
     g_autoptr(FlMethodResponse) response = handle(call, FL_PLUGIN_REGISTRAR(data));
     fl_method_call_respond(call, response, nullptr);

@@ -45,7 +45,7 @@ class PreferencesOptions {
   final String? desktopFileName;
 
   /// An independent store. On iOS its private UserDefaults suite is
-  /// `com.abandoft.core.<bundle identifier>.<storeName>`.
+  /// `com.abandoft.base_kit.<bundle identifier>.<storeName>`.
   /// Platform-specific names take precedence when set.
   final String? storeName;
 

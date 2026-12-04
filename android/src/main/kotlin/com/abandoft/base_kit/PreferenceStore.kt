@@ -1,4 +1,4 @@
-package com.abandoft.core
+package com.abandoft.base_kit
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -19,7 +19,7 @@ internal object PreferenceStore {
     // Android stores ordered lists, and XML-backed doubles, as tagged strings.
     private const val listPrefix = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu!"
     private const val doublePrefix = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBEb3VibGUu"
-    private const val escapedString = "~com.abandoft.core:s"
+    private const val escapedString = "~com.abandoft.base_kit:s"
     private val stores = mutableMapOf<String, DataStore<Preferences>>()
     private val xmlLocks = ConcurrentHashMap<File, Mutex>()
 

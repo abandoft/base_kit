@@ -30,7 +30,7 @@ Object decodePreference(String value) {
 }
 
 // JSON numbers have no representation for non-finite doubles.
-const _doubleKey = 'com.abandoft.core.double';
+const _doubleKey = 'com.abandoft.base_kit.double';
 
 Object preferenceToJson(String wire) {
   final value = decodePreference(wire);

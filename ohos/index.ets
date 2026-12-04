@@ -1,1 +1,1 @@
-export { default } from './src/main/ets/CorePlugin';
+export { default } from './src/main/ets/BaseKitPlugin';

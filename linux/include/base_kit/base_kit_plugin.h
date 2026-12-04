@@ -3,5 +3,5 @@
 
 G_BEGIN_DECLS
 __attribute__((visibility("default")))
-void core_plugin_register_with_registrar(FlPluginRegistrar* registrar);
+void base_kit_plugin_register_with_registrar(FlPluginRegistrar* registrar);
 G_END_DECLS

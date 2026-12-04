@@ -1,4 +1,4 @@
-#include "include/core/core_plugin_c_api.h"
+#include "include/base_kit/base_kit_plugin_c_api.h"
 
 #include <flutter/method_channel.h>
 #include <flutter/plugin_registrar_windows.h>
@@ -201,11 +201,11 @@ void handle(const flutter::MethodCall<Value>& call, Result& result) {
 }
 }  // namespace
 
-void CorePluginCApiRegisterWithRegistrar(FlutterDesktopPluginRegistrarRef registrar) {
+void BaseKitPluginCApiRegisterWithRegistrar(FlutterDesktopPluginRegistrarRef registrar) {
   auto* win = flutter::PluginRegistrarManager::GetInstance()->GetRegistrar<flutter::PluginRegistrarWindows>(registrar);
-  flutter::MethodChannel<Value> channel(win->messenger(), "com.abandoft.core", &flutter::StandardMethodCodec::GetInstance());
+  flutter::MethodChannel<Value> channel(win->messenger(), "com.abandoft.base_kit", &flutter::StandardMethodCodec::GetInstance());
   channel.SetMethodCallHandler([](const flutter::MethodCall<Value>& call, std::unique_ptr<Result> result) {
     try { handle(call, *result); }
-    catch (const std::exception& e) { result->Error("core", e.what()); }
+    catch (const std::exception& e) { result->Error("base_kit", e.what()); }
   });
 }

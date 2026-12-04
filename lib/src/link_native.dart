@@ -21,7 +21,7 @@ Future<void> openLink(
     FlutterErrorDetails(
       exception: 'Could not launch link $uri',
       stack: stack ?? StackTrace.current,
-      library: 'core',
+      library: 'base_kit',
       context: ErrorDescription('while opening a link'),
       informationCollector: platformError == null
           ? null
