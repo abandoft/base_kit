@@ -1,0 +1,8 @@
+{
+  "name": "core",
+  "version": "1.0.0",
+  "description": "Abandoft platform services",
+  "author": "Abandoft",
+  "main": "index.ets",
+  "dependencies": { "@ohos/flutter_ohos": "file:./har/flutter.har" }
+}
