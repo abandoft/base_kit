@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core settings</title>
+  <style>
+    :root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+    body { margin: 16px; background: Canvas; color: CanvasText; }
+    header, form, label { display: flex; gap: 8px; }
+    header { flex-wrap: wrap; align-items: end; }
+    label, form { flex-direction: column; }
+    main { display: grid; grid-template-columns: minmax(12em, 1fr) minmax(14em, 2fr); gap: 16px; }
+    input, select, textarea, button { font: inherit; padding: 5px 8px; }
+    textarea { font-family: ui-monospace, monospace; }
+    #keys { width: 100%; min-height: 18em; }
+    #status { min-height: 1.3em; }
+    @media (max-width: 540px) { main { grid-template-columns: 1fr; } #keys { min-height: 6em; } }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <label>Store<select id="store"></select></label>
+    <button id="refresh">Refresh</button>
+  </header>
+  <p id="status" role="status">Waiting for the running app…</p>
+  <main>
+    <label>Keys<select id="keys" size="12"></select></label>
+    <form>
+      <label>Key<input id="key" autocomplete="off"></label>
+      <label>Type<select id="type">
+        <option value="s">String</option><option value="b">Bool</option>
+        <option value="i">Int</option><option value="d">Double</option><option value="l">String list (JSON)</option>
+      </select></label>
+      <label>Value<textarea id="value" rows="5"></textarea></label>
+      <div><button id="save" type="submit" disabled>Save</button>
+        <button id="remove" type="button" disabled>Delete</button></div>
+    </form>
+  </main>
+</body>
+</html>
