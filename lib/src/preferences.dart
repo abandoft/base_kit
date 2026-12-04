@@ -8,9 +8,18 @@ import 'preference_value.dart';
 
 part 'preferences_inspector.dart';
 
-enum AndroidPreferencesBackend { dataStore, sharedPreferences }
+/// Android storage engines available to [PreferencesAsync].
+enum AndroidPreferencesBackend {
+  /// Jetpack Preferences DataStore, the default for new stores.
+  dataStore,
 
+  /// Android's SharedPreferences XML store. Use it to share an existing file.
+  sharedPreferences,
+}
+
+/// Selects the backing store and the keys visible through [PreferencesAsync].
 class PreferencesOptions {
+  /// Uses each platform's default store unless a name or backend is supplied.
   const PreferencesOptions({
     this.androidBackend = AndroidPreferencesBackend.dataStore,
     this.androidFileName,
@@ -19,7 +28,12 @@ class PreferencesOptions {
     this.storeName,
     this.keyPrefix,
   });
+
+  /// The storage engine used on Android. Defaults to Preferences DataStore.
   final AndroidPreferencesBackend androidBackend;
+
+  /// The Android store's base name, without `.preferences_pb` or `.xml`.
+  /// Takes precedence over [storeName] on Android.
   final String? androidFileName;
 
   /// An App Group identifier on iOS, or a UserDefaults suite name on macOS.
@@ -35,7 +49,10 @@ class PreferencesOptions {
   /// Platform-specific names take precedence when set.
   final String? storeName;
 
-  /// Physical keys in this scope start with this prefix. Callers use unprefixed keys.
+  /// Prefix added to stored keys. Pass unprefixed keys to reads and writes.
+  ///
+  /// On the web, setting this explicitly without [storeName] also makes the
+  /// prefixed JSON entries accessible to scripts through `localStorage`.
   final String? keyPrefix;
 
   Map<String, Object?> get _arguments => {
@@ -48,8 +65,13 @@ class PreferencesOptions {
   };
 }
 
-/// Reads from persistent storage on each call. Instances with the same options share a store.
+/// Reads settings from the backing store on every call.
+///
+/// Stores booleans, integers, doubles, strings, and ordered lists of strings.
+/// Typed getters return `null` for missing keys. Instances opened with the
+/// same [options] share their persistent values.
 class PreferencesAsync {
+  /// Opens the store identified by [options]. Reads and writes are asynchronous.
   PreferencesAsync({this.options = const PreferencesOptions()})
     : _memory = null {
     final suite = options.appleSuiteName;
@@ -93,12 +115,16 @@ class PreferencesAsync {
     }
     if (kDebugMode) _PreferencesInspector.track(this);
   }
+
+  /// Creates an isolated in-memory store seeded with a copy of [values].
+  /// Each call creates a fresh store, useful for tests.
   PreferencesAsync.memory([Map<String, Object> values = const {}])
     : options = const PreferencesOptions(),
       _memory = values.map(
         (key, value) => MapEntry(key, encodePreference(value)),
       );
 
+  /// The backing store and key prefix used by this instance.
   final PreferencesOptions options;
   final Map<String, String>? _memory;
   static final _copies = <(Object, String), Future<bool>>{};
@@ -131,23 +157,40 @@ class PreferencesAsync {
     return result;
   }
 
+  /// Returns a snapshot of the stored settings, limited to [allowList] if given.
+  /// Keys in the result omit the configured prefix.
   Future<Map<String, Object>> getAll({Set<String>? allowList}) async =>
       (await _readWire(
         allowList,
       )).map((k, v) => MapEntry(k, decodePreference(v)));
+
+  /// Returns stored key names in this scope, optionally limited to [allowList].
   Future<Set<String>> getKeys({Set<String>? allowList}) async =>
       (await _readWire(allowList)).keys.toSet();
+
+  /// Whether this store contains a saved setting named [key].
   Future<bool> containsKey(String key) async =>
       (await _readWire({key})).containsKey(key);
+
   Future<T?> _get<T>(String key) async {
     final value = (await _readWire({key}, lookup: true))[key];
     return value == null ? null : decodePreference(value) as T;
   }
 
+  /// Reads the boolean at [key], or `null` if it is missing.
   Future<bool?> getBool(String key) => _get<bool>(key);
+
+  /// Reads the integer at [key], or `null` if it is missing.
   Future<int?> getInt(String key) => _get<int>(key);
+
+  /// Reads the double at [key], or `null` if it is missing.
   Future<double?> getDouble(String key) => _get<double>(key);
+
+  /// Reads the string at [key], or `null` if it is missing.
   Future<String?> getString(String key) => _get<String>(key);
+
+  /// Returns a writable copy of the string list at [key], or `null` if missing.
+  /// Call [setStringList] to save changes to the returned list.
   Future<List<String>?> getStringList(String key) => _get<List<String>>(key);
 
   Future<void> _write(String key, Object value, {bool asDouble = false}) =>
@@ -166,17 +209,32 @@ class PreferencesAsync {
     });
   }
 
+  /// Stores a boolean at [key], replacing any previous value.
   Future<void> setBool(String key, bool value) => _write(key, value);
+
+  /// Stores an integer at [key], replacing any previous value.
   Future<void> setInt(String key, int value) => _write(key, value);
+
+  /// Stores a double at [key], including negative zero and non-finite values.
   Future<void> setDouble(String key, double value) =>
       _write(key, value, asDouble: true);
+
+  /// Stores a string at [key], replacing any previous value.
   Future<void> setString(String key, String value) => _write(key, value);
+
+  /// Stores a copy of [value] at [key], preserving order and duplicate strings.
   Future<void> setStringList(String key, List<String> value) =>
       _write(key, value);
+
+  /// Removes [key] from this store. A missing key needs no action.
   Future<void> remove(String key) => clear(allowList: {key});
 
-  /// Copies a snapshot once, preserving numeric types and ordered string lists.
-  /// Reserve [completionKey] in the destination. A failed copy can be retried.
+  /// Copies a snapshot from [source], optionally limited to [allowList].
+  ///
+  /// Copied values replace existing values under the same keys. Reserve
+  /// [completionKey] in the destination. Returns `true` after saving that
+  /// marker, or `false` if a copy was already marked complete. A failed copy
+  /// can be retried with the same marker.
   Future<bool> copyFrom(
     PreferencesAsync source, {
     required String completionKey,
@@ -217,6 +275,8 @@ class PreferencesAsync {
     return true;
   }
 
+  /// Removes settings in this store's scope. Supply [allowList] to remove
+  /// only those keys. An empty set leaves every setting in place.
   Future<void> clear({Set<String>? allowList}) async {
     if (_memory case final memory?) {
       memory.removeWhere(
@@ -275,6 +335,8 @@ class _CacheEdit {
 ///
 /// Writes update the cache immediately and reach the store in call order.
 /// A failed write rolls back its cache change and completes with the error.
+/// A cache opened with an allow-list rejects access to other keys with
+/// [ArgumentError].
 class PreferencesWithCache {
   PreferencesWithCache._(this._store, this._allowed, this._values);
   final PreferencesAsync _store;
@@ -312,12 +374,14 @@ class PreferencesWithCache {
     return preferences;
   }
 
+  /// Makes subsequent [instance] calls use an in-memory store seeded with [values].
   @visibleForTesting
   static void useMemory([Map<String, Object> values = const {}]) {
     _defaultStore = PreferencesAsync.memory(values);
     _shared = null;
   }
 
+  /// Discards the shared test cache so the next [instance] opens platform storage.
   @visibleForTesting
   static void resetForTesting() {
     _defaultStore = null;
@@ -332,21 +396,35 @@ class PreferencesWithCache {
 
   /// A snapshot of the keys in the cache.
   Set<String> get keys => _values.keys.toSet();
+
+  /// Whether [key] is present in this cache.
   bool containsKey(String key) {
     _check(key);
     return _values.containsKey(key);
   }
 
+  /// Returns the cached value at [key], or `null` if missing.
+  /// For a list, returns a copy that can be edited independently.
   Object? get(String key) {
     _check(key);
     final value = _values[key];
     return value is List ? value.toList() : value;
   }
 
+  /// Returns the cached boolean at [key], or `null` if missing.
   bool? getBool(String key) => get(key) as bool?;
+
+  /// Returns the cached integer at [key], or `null` if missing.
   int? getInt(String key) => get(key) as int?;
+
+  /// Returns the cached double at [key], or `null` if missing.
   double? getDouble(String key) => get(key) as double?;
+
+  /// Returns the cached string at [key], or `null` if missing.
   String? getString(String key) => get(key) as String?;
+
+  /// Returns a writable copy of the cached string list, or `null` if missing.
+  /// Call [setStringList] to persist edits.
   List<String>? getStringList(String key) {
     _check(key);
     return (_values[key] as List<Object?>?)?.cast<String>().toList();
@@ -386,18 +464,31 @@ class PreferencesWithCache {
     Future<void> Function(String, T) write,
   ) => _change(_CacheEdit(key, value), () => write(key, value));
 
+  /// Updates the cached boolean at [key] and saves it to the store.
   Future<void> setBool(String key, bool value) =>
       _set(key, value, _store.setBool);
+
+  /// Updates the cached integer at [key] and saves it to the store.
   Future<void> setInt(String key, int value) => _set(key, value, _store.setInt);
+
+  /// Updates the cached double at [key] and saves it to the store.
   Future<void> setDouble(String key, double value) =>
       _set(key, value, _store.setDouble);
+
+  /// Updates the cached string at [key] and saves it to the store.
   Future<void> setString(String key, String value) =>
       _set(key, value, _store.setString);
+
+  /// Caches and saves a copy of [value], preserving order and duplicates.
   Future<void> setStringList(String key, List<String> value) async =>
       _set(key, List<String>.unmodifiable(value), _store.setStringList);
+
+  /// Removes [key] from both the cache and the backing store.
   Future<void> remove(String key) =>
       _change(_CacheEdit(key, null), () => _store.remove(key));
 
+  /// Clears the cache and removes its allowed keys from the backing store.
+  /// Without an allow-list, clears the store's entire scope.
   Future<void> clear() =>
       _change(_CacheEdit(null, null), () => _store.clear(allowList: _allowed));
 
