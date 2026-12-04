@@ -1,0 +1,47 @@
+name: core
+description: Filesystem locations, persistent preferences and URL launching for Flutter on mobile, desktop, web and HarmonyOS.
+version: 1.0.0
+homepage: https://abandoft.com
+
+environment:
+  sdk: '>=3.9.2 <4.0.0'
+  flutter: '>=3.35.0'
+
+dependencies:
+  ffi: ^2.1.4
+  flutter:
+    sdk: flutter
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.abandoft.core
+        pluginClass: CorePlugin
+      ios:
+        sharedDarwinSource: true
+        pluginClass: CorePlugin
+      macos:
+        sharedDarwinSource: true
+        pluginClass: CorePlugin
+      linux:
+        pluginClass: CorePlugin
+      windows:
+        pluginClass: CorePluginCApi
+      ohos:
+        package: com.abandoft.core
+        pluginClass: CorePlugin

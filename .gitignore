@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins*
+.pub/
+pubspec.lock
+build/
+!extension/devtools/build/
+coverage/
+.DS_Store
+ohos/.hvigor/
+ohos/oh_modules/
+ohos/oh-package-lock.json5
+ohos/har/
+ohos/BuildProfile.ets
