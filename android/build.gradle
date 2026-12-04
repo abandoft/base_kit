@@ -1,0 +1,32 @@
+group = 'com.abandoft.core'
+version = '1.0.0'
+
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.1'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0'
+    }
+}
+apply plugin: 'com.android.library'
+if (project.findProperty('android.builtInKotlin') == 'false' ||
+        com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger() < 9) {
+    apply plugin: 'org.jetbrains.kotlin.android'
+}
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile).configureEach {
+    compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+}
+
+android {
+    namespace 'com.abandoft.core'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'androidx.browser:browser:1.9.0'
+    implementation 'androidx.datastore:datastore-preferences:1.1.7'
+}
