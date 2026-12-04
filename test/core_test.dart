@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:core/core.dart';
 import 'package:flutter/foundation.dart';
@@ -264,6 +265,37 @@ void main() {
       }
     },
     skip: kIsWeb,
+  );
+
+  test(
+    'browser directory queries retain their native signatures and fail',
+    () async {
+      final required = <Future<Directory> Function()>[
+        getTemporaryDirectory,
+        getApplicationSupportDirectory,
+        getApplicationDocumentsDirectory,
+        getApplicationCacheDirectory,
+        getLibraryDirectory,
+      ];
+      final optional = <Future<Directory?> Function()>[
+        getDownloadsDirectory,
+        getExternalStorageDirectory,
+        () => getApplicationGroupDirectory('group.com.example.shared'),
+        () => getWindowsKnownFolder(WindowsKnownFolder.Downloads),
+      ];
+      final volumes = <Future<List<Directory>?> Function()>[
+        getExternalCacheDirectories,
+        () => getExternalStorageDirectories(type: StorageDirectory.dcim),
+      ];
+      for (final query in [...required, ...optional, ...volumes]) {
+        await expectLater(query(), throwsUnsupportedError);
+      }
+      await expectLater(
+        getWindowsKnownFolder('Downloads'),
+        throwsArgumentError,
+      );
+    },
+    skip: !kIsWeb,
   );
 
   test('concurrent copies with the same completion key write once', () async {
